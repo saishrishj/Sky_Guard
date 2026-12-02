@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="./style.css">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">✈</div>
+      <div>
+        <h1>SkyGuard</h1>
+        <p>Airport resource manager · Banker's Algorithm</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span id="statusPill" class="pill ok">System safe</span>
+      <button class="btn ghost" id="btnSample">Load sample</button>
+      <button class="btn ghost" id="btnClear">Clear data</button>
+    </div>
+  </header>
+
+  <section class="cards" id="cards"></section>
+
+  <main class="grid">
+    <section class="panel span8">
+      <div class="panel-h">
+        <h2>Allocation matrix</h2>
+        <span class="hint">Edit Allocation, Max and Total. Need and Available update automatically.</span>
+      </div>
+      <div class="scroll"><table id="matrix"></table></div>
+    </section>
+
+    <aside class="panel span4">
+      <div class="panel-h"><h2>Request resources</h2></div>
+      <label class="lbl" for="selFlight">Flight</label>
+      <select id="selFlight"></select>
+      <div class="lbl">Resources requested</div>
+      <div class="rq-grid" id="rqGrid"></div>
+      <button class="btn primary" id="btnRequest">Request resources</button>
+      <button class="btn ghost full" id="btnCheck">Run safety check</button>
+      <div class="lbl">Quick scenarios</div>
+      <div class="chips">
+        <button class="chip" data-sc="safe">Safe request</button>
+        <button class="chip" data-sc="unsafe">Unsafe request</button>
+        <button class="chip" data-sc="exceed">Exceeds max</button>
+      </div>
+    </aside>
+
+    <section class="panel span8">
+      <div class="panel-h"><h2>Safety algorithm</h2><span class="hint" id="stepHint">Waiting for a request</span></div>
+      <div id="verdict" class="verdict"></div>
+      <div id="steps" class="steps"><p class="empty">Submit a request or run a safety check to watch the algorithm find a safe sequence.</p></div>
+    </section>
+
+    <section class="panel span4">
+      <div class="panel-h"><h2>Activity log</h2></div>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+</div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
